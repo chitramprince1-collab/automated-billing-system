@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Billing System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:800px;
+    max-width:100%;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn{
+    background:#28a745;
+    color:white;
+}
+
+.bill-btn{
+    background:#007bff;
+    color:white;
+    margin-top:10px;
+}
+
+.clear-btn{
+    background:#dc3545;
+    color:white;
+    margin-top:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+.total{
+    margin-top:20px;
+    text-align:right;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Automated Billing System</h1>
+
+<div class="form-group">
+    <input type="text" id="product" placeholder="Product Name">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <input type="number" id="price" placeholder="Price">
+    <button class="add-btn" onclick="addItem()">Add Item</button>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody id="billBody">
+
+    </tbody>
+</table>
+
+<div class="total">
+    Grand Total: ₹<span id="grandTotal">0</span>
+</div>
+
+<div class="actions">
+    <button class="bill-btn" onclick="generateBill()">Generate Bill</button>
+    <button class="clear-btn" onclick="clearBill()">Clear Bill</button>
+</div>
+
+</div>
+
+<script>
+
+let grandTotal = 0;
+
+function addItem(){
+
+    const product = document.getElementById("product").value;
+    const quantity = Number(document.getElementById("quantity").value);
+    const price = Number(document.getElementById("price").value);
+
+    if(product === "" || quantity <= 0 || price <= 0){
+        alert("Enter valid product details");
+        return;
+    }
+
+    const total = quantity * price;
+
+    grandTotal += total;
+
+    const row = `
+        <tr>
+            <td>${product}</td>
+            <td>${quantity}</td>
+            <td>₹${price}</td>
+            <td>₹${total}</td>
+        </tr>
+    `;
+
+    document.getElementById("billBody").innerHTML += row;
+
+    document.getElementById("grandTotal").innerText = grandTotal;
+
+    document.getElementById("product").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("price").value = "";
+}
+
+function generateBill(){
+
+    alert(
+        "Bill Generated Successfully!\n\nTotal Amount: ₹" +
+        grandTotal
+    );
+}
+
+function clearBill(){
+
+    document.getElementById("billBody").innerHTML = "";
+    document.getElementById("grandTotal").innerText = "0";
+    grandTotal = 0;
+}
+
+</script>
+
+</body>
+</html>
